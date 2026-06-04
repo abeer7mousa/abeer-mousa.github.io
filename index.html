@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abeer Mousa — Senior Software Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700&family=JetBrains+Mono:wght@400;500&family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0F1B2D;
+    --navy-mid: #1A2D47;
+    --accent: #3B82F6;
+    --accent-soft: #60A5FA;
+    --accent-glow: rgba(59, 130, 246, 0.12);
+    --surface: #F8FAFC;
+    --surface-alt: #F1F5F9;
+    --text: #1E293B;
+    --text-secondary: #64748B;
+    --text-muted: #94A3B8;
+    --border: #E2E8F0;
+    --white: #FFFFFF;
+    --tag-ai: #DBEAFE;
+    --tag-ai-text: #1E40AF;
+    --tag-green: #D1FAE5;
+    --tag-green-text: #065F46;
+    --tag-amber: #FEF3C7;
+    --tag-amber-text: #92400E;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  body {
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 9.5pt;
+    line-height: 1.55;
+    color: var(--text);
+    background: var(--white);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    overflow: hidden;
+  }
+
+  /* ─── HEADER ─── */
+  .header {
+    background: var(--navy);
+    color: var(--white);
+    padding: 28px 36px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -40px;
+    right: -60px;
+    width: 280px;
+    height: 280px;
+    background: radial-gradient(circle, rgba(59,130,246,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -20px;
+    left: 30%;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(96,165,250,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .header-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+  }
+
+  .header-left h1 {
+    font-family: 'Sora', sans-serif;
+    font-size: 28pt;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+    margin-bottom: 6px;
+  }
+
+  .header-left .title-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .header-left .subtitle {
+    font-size: 11pt;
+    font-weight: 400;
+    color: var(--accent-soft);
+    letter-spacing: 0.3px;
+  }
+
+  .ai-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(59, 130, 246, 0.2);
+    border: 1px solid rgba(96, 165, 250, 0.3);
+    color: var(--accent-soft);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 7pt;
+    font-weight: 500;
+    padding: 3px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .ai-badge::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    background: var(--accent-soft);
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .header-right {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px 20px;
+    font-size: 8.5pt;
+    color: rgba(255,255,255,0.8);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .contact-item svg {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+    opacity: 0.6;
+  }
+
+  .contact-item a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* ─── BODY LAYOUT ─── */
+  .body-grid {
+    display: grid;
+    grid-template-columns: 230px 1fr;
+    min-height: 0;
+  }
+
+  /* ─── SIDEBAR ─── */
+  .sidebar {
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 22px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .sidebar-section h3 {
+    font-family: 'Sora', sans-serif;
+    font-size: 7.5pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--navy);
+    margin-bottom: 10px;
+    padding-bottom: 5px;
+    border-bottom: 2px solid var(--accent);
+    display: inline-block;
+  }
+
+  .skill-group {
+    margin-bottom: 10px;
+  }
+
+  .skill-group-label {
+    font-size: 8pt;
+    font-weight: 600;
+    color: var(--navy-mid);
+    margin-bottom: 3px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+  }
+
+  .skill-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 6.5pt;
+    padding: 2px 5px;
+    border-radius: 3px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    line-height: 1.4;
+  }
+
+  .skill-tag.highlight {
+    background: var(--tag-ai);
+    border-color: rgba(59,130,246,0.2);
+    color: var(--tag-ai-text);
+    font-weight: 500;
+  }
+
+  .edu-item {
+    margin-bottom: 8px;
+  }
+
+  .edu-item .degree {
+    font-size: 8.5pt;
+    font-weight: 600;
+    color: var(--navy);
+    line-height: 1.3;
+  }
+
+  .edu-item .school {
+    font-size: 8pt;
+    color: var(--text-secondary);
+  }
+
+  .edu-item .year {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 7pt;
+    color: var(--text-muted);
+  }
+
+  .lang-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 8.5pt;
+    padding: 2px 0;
+  }
+
+  .lang-row .level {
+    color: var(--text-muted);
+    font-size: 8pt;
+  }
+
+  /* ─── MAIN CONTENT ─── */
+  .main {
+    padding: 22px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .section h2 {
+    font-family: 'Sora', sans-serif;
+    font-size: 8pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--navy);
+    margin-bottom: 8px;
+    padding-bottom: 4px;
+    border-bottom: 2px solid var(--accent);
+    display: inline-block;
+  }
+
+  .summary-text {
+    font-size: 9pt;
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  .summary-text p {
+    margin-bottom: 6px;
+  }
+
+  .summary-text p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* ─── EXPERIENCE ─── */
+  .job {
+    margin-bottom: 14px;
+    page-break-inside: avoid;
+  }
+
+  .job:last-child {
+    margin-bottom: 0;
+  }
+
+  .job-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 2px;
+  }
+
+  .job-title {
+    font-size: 10pt;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  .job-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 7.5pt;
+    color: var(--text-muted);
+    flex-shrink: 0;
+  }
+
+  .job-company {
+    font-size: 8.5pt;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 5px;
+  }
+
+  .job-subsection {
+    font-size: 8pt;
+    font-weight: 600;
+    color: var(--navy-mid);
+    margin: 6px 0 3px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .job-subsection .dot {
+    width: 4px;
+    height: 4px;
+    background: var(--accent);
+    border-radius: 50%;
+  }
+
+  .job ul {
+    list-style: none;
+    padding-left: 12px;
+  }
+
+  .job li {
+    position: relative;
+    font-size: 8.5pt;
+    line-height: 1.5;
+    color: var(--text);
+    margin-bottom: 2px;
+    padding-left: 8px;
+  }
+
+  .job li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 6px;
+    width: 3px;
+    height: 3px;
+    background: var(--accent);
+    border-radius: 50%;
+  }
+
+  .tech-line {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 7pt;
+    color: var(--text-muted);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+
+  .tech-line strong {
+    color: var(--text-secondary);
+  }
+
+  /* ─── CERTIFICATIONS ─── */
+  .cert-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 16px;
+  }
+
+  .cert-item {
+    font-size: 8pt;
+    padding: 3px 0;
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+  }
+
+  .cert-item .cert-year {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 6.5pt;
+    color: var(--text-muted);
+    flex-shrink: 0;
+    min-width: 32px;
+  }
+
+  .cert-item .cert-name {
+    color: var(--text);
+    line-height: 1.4;
+  }
+
+  .cert-item .cert-issuer {
+    color: var(--text-muted);
+  }
+
+  /* ─── TRAINING ─── */
+  .training-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px 16px;
+  }
+
+  .training-item {
+    font-size: 7.5pt;
+    color: var(--text-secondary);
+    padding: 2px 0;
+  }
+
+  .training-item .t-year {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 6.5pt;
+    color: var(--text-muted);
+  }
+
+  /* ─── PRINT ─── */
+  @media print {
+    body { background: white; }
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0;
+      box-shadow: none;
+    }
+    .header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .sidebar { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .skill-tag, .skill-tag.highlight, .ai-badge {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+
+  @media screen {
+    body {
+      background: #E2E8F0;
+      padding: 20px 0;
+    }
+    .page {
+      box-shadow: 0 4px 30px rgba(0,0,0,0.15);
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- ═══ HEADER ═══ -->
+  <div class="header">
+    <div class="header-content">
+      <div class="header-left">
+        <h1>Abeer Mousa</h1>
+        <div class="title-row">
+          <span class="subtitle">Senior Software Engineer | AI Solutions & Cloud Microservices</span>
+          <span class="ai-badge">AI & LLM Integration</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Ramallah, West Bank
+        </div>
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          +970 592 666 309
+        </div>
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <a href="mailto:Abeer7asan@yahoo.com">Abeer7asan@yahoo.com</a>
+        </div>
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          <a href="https://linkedin.com/in/abeermousaprofile">linkedin.com/in/abeermousaprofile</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ BODY ═══ -->
+  <div class="body-grid">
+
+    <!-- ─── SIDEBAR ─── -->
+    <div class="sidebar">
+
+      <div class="sidebar-section">
+        <h3>Technical Skills</h3>
+
+        <div class="skill-group">
+          <div class="skill-group-label">AI & LLM Integration</div>
+          <div class="skill-tags">
+            <span class="skill-tag highlight">LLM Agents</span>
+            <span class="skill-tag highlight">AI Guardrails</span>
+            <span class="skill-tag highlight">AI Orchestration</span>
+            <span class="skill-tag highlight">Prompt Engineering</span>
+            <span class="skill-tag highlight">Safety Controls</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-label">Semantic Search & ML</div>
+          <div class="skill-tags">
+            <span class="skill-tag highlight">Vector Search</span>
+            <span class="skill-tag">pgvector</span>
+            <span class="skill-tag">Milvus</span>
+            <span class="skill-tag">Qdrant</span>
+            <span class="skill-tag">OpenAI Embeddings</span>
+            <span class="skill-tag">Clustering</span>
+            <span class="skill-tag">Regression</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-label">Backend & Microservices</div>
+          <div class="skill-tags">
+            <span class="skill-tag">NestJS</span>
+            <span class="skill-tag">TypeScript</span>
+            <span class="skill-tag">RabbitMQ</span>
+            <span class="skill-tag">Event-Driven</span>
+            <span class="skill-tag">REST APIs</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-label">Databases & Data</div>
+          <div class="skill-tags">
+            <span class="skill-tag">MongoDB</span>
+            <span class="skill-tag">BigQuery</span>
+            <span class="skill-tag">Oracle DB</span>
+            <span class="skill-tag">ETL</span>
+            <span class="skill-tag">OLAP</span>
+            <span class="skill-tag">Data Pipelines</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-label">Cloud & DevOps</div>
+          <div class="skill-tags">
+            <span class="skill-tag">GCP</span>
+            <span class="skill-tag">OCI</span>
+            <span class="skill-tag">Docker</span>
+            <span class="skill-tag">Kubernetes</span>
+            <span class="skill-tag">n8n</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-label">Web & Integration</div>
+          <div class="skill-tags">
+            <span class="skill-tag">Java</span>
+            <span class="skill-tag">Spring Boot</span>
+            <span class="skill-tag">SOAP/REST</span>
+            <span class="skill-tag">Appian BPM</span>
+            <span class="skill-tag">WebLogic</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h3>Education</h3>
+        <div class="edu-item">
+          <div class="degree">M.Sc. Computer Science (Honors)</div>
+          <div class="school">Al-Quds University, East Jerusalem</div>
+          <div class="year">2018</div>
+        </div>
+        <div class="edu-item">
+          <div class="degree">B.Sc. Computer Engineering</div>
+          <div class="school">Birzeit University, Ramallah</div>
+          <div class="year">2006</div>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h3>Languages</h3>
+        <div class="lang-row">
+          <span>English</span>
+          <span class="level">Fluent</span>
+        </div>
+        <div class="lang-row">
+          <span>Arabic</span>
+          <span class="level">Native</span>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h3>AI Projects</h3>
+        <div class="edu-item">
+          <div class="degree">Image Classifier</div>
+          <div class="school">Deep learning model for flower species classification using transfer learning</div>
+        </div>
+        <div class="edu-item">
+          <div class="degree">Bilingual Digital Assistant</div>
+          <div class="school">NLP-powered conversational bot for Arabic & English with entity recognition</div>
+        </div>
+        <div class="edu-item">
+          <div class="degree">E-Learning Recommendation Engine</div>
+          <div class="school">Hybrid recommender (content-based + collaborative filtering) solving the cold-start problem <em>— Master's Thesis</em></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ─── MAIN CONTENT ─── -->
+    <div class="main">
+
+      <!-- SUMMARY -->
+      <div class="section">
+        <h2>Summary</h2>
+        <div class="summary-text">
+          <p>Senior software engineer with 15+ years in information systems and applied AI engineering. Currently building production systems that integrate LLMs into real-world business workflows — AI agent orchestration, conversation automation, intelligent routing, and safety guardrails for AI-powered messaging at scale.</p>
+          <p>Hands-on expertise in semantic search, vector databases, embedding pipelines, and machine learning. 500+ hours of university and professional training delivered. Focused on leveraging existing LLM models to build reliable, production-grade AI solutions with proper safety controls.</p>
+        </div>
+      </div>
+
+      <!-- EXPERIENCE -->
+      <div class="section">
+        <h2>Professional Experience</h2>
+
+        <!-- Coretava -->
+        <div class="job">
+          <div class="job-header">
+            <span class="job-title">Backend Engineer — AI & Platform</span>
+            <span class="job-date">2023 — Present</span>
+          </div>
+          <div class="job-company">Coretava</div>
+
+          <div class="job-subsection"><span class="dot"></span> Applied AI & LLM Integration</div>
+          <ul>
+            <li>Engineered backend infrastructure for an AI Pilot system handling customer conversations autonomously using LLM-powered agents, including guardrails and safety controls to prevent misuse at scale</li>
+            <li>Built defense-in-depth guardrails on AI-assisted messaging paths — per-conversation rate limiting and SHA-256 body deduplication — preventing production incidents with hundreds of duplicate messages</li>
+            <li>Implemented semantic search using MongoDB Atlas Vector Search (768-d embeddings) for intelligent lead matching, fraud detection, and personalization</li>
+            <li>Designed hybrid embedding pipelines integrating n8n with pgvector, Milvus, and Qdrant for multi-modal semantic search and anomaly detection</li>
+            <li>Contributed to AI agent orchestration — routing logic determining when conversations are handled by LLM agents vs. human agents</li>
+          </ul>
+
+          <div class="job-subsection"><span class="dot"></span> Platform & Infrastructure</div>
+          <ul>
+            <li>Developed scalable microservices and event-driven systems (NestJS, RabbitMQ, TypeScript) supporting both human and AI agent messaging paths</li>
+            <li>Built real-time ETL pipelines (MongoDB to BigQuery) with deduplication for near real-time analytics powering AI model feedback loops</li>
+            <li>Optimized flow execution engine using distributed locking and concurrency controls for reliable AI workflow orchestration</li>
+          </ul>
+          <div class="tech-line"><strong>Tech:</strong> NestJS, TypeScript, RabbitMQ, MongoDB, BigQuery, LLM Integration, Vector DBs, AI Guardrails, n8n</div>
+        </div>
+
+        <!-- University -->
+        <div class="job">
+          <div class="job-header">
+            <span class="job-title">Instructor (Part-time)</span>
+            <span class="job-date">2023</span>
+          </div>
+          <div class="job-company">An-Najah University</div>
+          <ul>
+            <li>Developed and delivered an advanced database course covering complex queries, indexing, query optimization, transaction management, and distributed databases</li>
+            <li>Facilitated discussions and mentorship to enhance critical thinking and support students' academic and career growth</li>
+          </ul>
+        </div>
+
+        <!-- Coach -->
+        <div class="job">
+          <div class="job-header">
+            <span class="job-title">Coach</span>
+            <span class="job-date">2022</span>
+          </div>
+          <div class="job-company">Experts Training Center</div>
+          <ul>
+            <li>Delivered training in Java, Data Warehousing, and Oracle ADF for IT teams in banking, telecom, and government sectors</li>
+            <li>Designed tailored programs and interactive exercises; monitored effectiveness and provided post-training support</li>
+          </ul>
+        </div>
+
+        <!-- Appian -->
+        <div class="job">
+          <div class="job-header">
+            <span class="job-title">Appian BPM Engineer</span>
+            <span class="job-date">2020 — 2023</span>
+          </div>
+          <div class="job-company">Experts — Al-Quds Bank & Jordan Islamic Bank</div>
+          <ul>
+            <li>Installed and configured Appian BPM on-premise with high availability and disaster recovery across dev, test, and production environments</li>
+            <li>Automated 30+ business processes; implemented task assignments, alerts, document generation, and rule-based automation</li>
+            <li>Integrated with Oracle DB, REST/SOAP APIs, and third-party banking systems; built role-based dashboards and reports</li>
+          </ul>
+          <div class="tech-line"><strong>Tech:</strong> Appian BPM, Oracle DB, REST/SOAP APIs, SQL, BPM Automation</div>
+        </div>
+
+        <!-- Oracle Analytics -->
+        <div class="job">
+          <div class="job-header">
+            <span class="job-title">Oracle Cloud Analytics & Data Engineer</span>
+            <span class="job-date">2020 — 2022</span>
+          </div>
+          <div class="job-company">Experts</div>
+          <ul>
+            <li>Built Oracle Data Visualization projects with advanced analytics and ML models (clustering, regression, classification)</li>
+            <li>Designed ETL pipelines, transformations, and scheduled refreshes for autonomous Oracle Data Warehouses (OCI)</li>
+            <li>Developed multidimensional models, cubes, and materialized views; implemented SOAP/REST services with Spring Boot and BPEL</li>
+          </ul>
+          <div class="tech-line"><strong>Tech:</strong> OCI, Oracle DV, Oracle BI, Oracle ODI, Java, Spring Boot</div>
+        </div>
+
+        <!-- Data Integration -->
+        <div class="job">
+          <div class="job-header">
+            <span class="job-title">Data Integration & Application Developer</span>
+            <span class="job-date">2007 — 2020</span>
+          </div>
+          <div class="job-company">Experts</div>
+          <ul>
+            <li>Implemented ETL processes with Oracle ODI, external tables, and job automation for high-performance data integration</li>
+            <li>Developed SOAP & REST web services and custom Java services; integrated applications via BPEL, Mediator, Queues, and adapters</li>
+            <li>Built application integrations using Spring/Spring Boot with robust error handling, rollback, and notifications</li>
+          </ul>
+          <div class="tech-line"><strong>Tech:</strong> Oracle ODI, Oracle Warehouse Builder, BPEL, SOAP/REST, Java, Spring Boot, ETL</div>
+        </div>
+
+      </div>
+
+      <!-- CERTIFICATIONS -->
+      <div class="section">
+        <h2>Certifications</h2>
+        <div class="cert-grid">
+          <div class="cert-item">
+            <span class="cert-year">2025</span>
+            <span class="cert-name">Intro to Machine Learning with TensorFlow <span class="cert-issuer">— Udacity / Google SPARK</span></span>
+          </div>
+          <div class="cert-item">
+            <span class="cert-year">2023</span>
+            <span class="cert-name">AI Programming with Python Nanodegree <span class="cert-issuer">— Udacity / Google SPARK</span></span>
+          </div>
+          <div class="cert-item">
+            <span class="cert-year">2023</span>
+            <span class="cert-name">3rd Place, Palestine Launchpad Hackathon <span class="cert-issuer">— Fraud Detection</span></span>
+          </div>
+          <div class="cert-item">
+            <span class="cert-year">2022</span>
+            <span class="cert-name">Appian Certified Associate Developer</span>
+          </div>
+          <div class="cert-item">
+            <span class="cert-year">2021</span>
+            <span class="cert-name">Oracle Cloud Enterprise Analytics Specialist</span>
+          </div>
+          <div class="cert-item">
+            <span class="cert-year">2021</span>
+            <span class="cert-name">Oracle Cloud Infrastructure Architect Associate</span>
+          </div>
+          <div class="cert-item">
+            <span class="cert-year">2019</span>
+            <span class="cert-name">Oracle Cloud Data Management Certified Associate</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- TRAINING -->
+      <div class="section">
+        <h2>Training & Events</h2>
+        <div class="training-list">
+          <div class="training-item">Oracle Database Security, Database Vault & Audit Vault <span class="t-year">Mar 2022</span></div>
+          <div class="training-item">Oracle WebLogic Server 12c: Administration I <span class="t-year">Feb 2021</span></div>
+          <div class="training-item">Oracle Cloud Analytics — Data Visualization Workshop <span class="t-year">Feb 2021</span></div>
+          <div class="training-item">Oracle GoldenGate 12c: Fundamentals <span class="t-year">Jan 2021</span></div>
+          <div class="training-item">Oracle Data Science & Machine Learning Platform <span class="t-year">Apr 2020</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
